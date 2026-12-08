@@ -40,7 +40,7 @@ The frontend only needs a public dataset. Never put a Sanity write token in a `V
 
 ### CORS origin
 
-Add the frontend origin to the project's CORS origins in [sanity.io/manage](https://www.sanity.io/manage) under **API → CORS origins**. The dev server origin (`http://localhost:5173`) and the production origin both need to be listed. Without this, the browser blocks the query, `status` becomes `error`, and the content sections stay empty.
+Add the frontend origin to the project's CORS origins in [sanity.io/manage](https://www.sanity.io/manage) under **API → CORS origins**. The dev server origin (`http://localhost:5173`) and the production origin both need to be listed. `npm run preview` serves on `http://localhost:4173` by default, so add that origin too when testing the production bundle locally. Without this, the browser blocks the query, `status` becomes `error`, and the content sections stay empty.
 
 ## Scripts
 
