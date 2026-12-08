@@ -7,8 +7,8 @@ export default defineConfig({
   name: 'default',
   title: 'IEEE CS Kerala Chapter Studio',
 
-  projectId: 'kvtr8mms',
-  dataset: 'production',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'kvtr8mms',
+  dataset: process.env.SANITY_STUDIO_DATASET || 'production',
 
   plugins: [
     structureTool({
