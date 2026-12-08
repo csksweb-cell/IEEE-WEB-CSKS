@@ -86,3 +86,5 @@ Behaviour:
 ## Frontend connection
 
 The React app reads the same project and dataset through `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET` in `../frontend/.env`. The frontend is read-only; the write token stays in this Studio project's environment.
+
+Add the frontend origins (`http://localhost:5173` and the production domain) to **API → CORS origins** in [sanity.io/manage](https://www.sanity.io/manage). Otherwise the browser blocks the frontend's Content Lake queries.

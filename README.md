@@ -34,6 +34,8 @@ VITE_SANITY_TIMEOUT_MS=8000
 
 Never add a Sanity write token to the frontend or to a `VITE_` variable.
 
+Add the frontend origins (`http://localhost:5173` and the production domain) to **API → CORS origins** in [sanity.io/manage](https://www.sanity.io/manage). Without that, the browser blocks the Content Lake request and data-driven sections stay empty.
+
 Data flow:
 
 1. `src/lib/sanity/` owns the client, GROQ queries, image URL handling and response normalisation.

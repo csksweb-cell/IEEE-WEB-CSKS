@@ -38,6 +38,10 @@ VITE_SANITY_TIMEOUT_MS=8000
 
 The frontend only needs a public dataset. Never put a Sanity write token in a `VITE_` variable.
 
+### CORS origin
+
+Add the frontend origin to the project's CORS origins in [sanity.io/manage](https://www.sanity.io/manage) under **API → CORS origins**. The dev server origin (`http://localhost:5173`) and the production origin both need to be listed. Without this, the browser blocks the query, `status` becomes `error`, and the content sections stay empty.
+
 ## Scripts
 
 ```bash
