@@ -32,16 +32,6 @@ export function useSanityData() {
     reloadData()
   }, [reloadData])
 
-  const updateConfig = (newProjectId, newDataset) => {
-    if (newProjectId) localStorage.setItem('csk_sanity_project_id', newProjectId.trim())
-    else localStorage.removeItem('csk_sanity_project_id')
-
-    if (newDataset) localStorage.setItem('csk_sanity_dataset', newDataset.trim())
-    else localStorage.removeItem('csk_sanity_dataset')
-
-    reloadData()
-  }
-
   return {
     data,
     loading,
@@ -51,6 +41,5 @@ export function useSanityData() {
     message,
     error,
     reloadData,
-    updateConfig,
   }
 }

@@ -3,25 +3,20 @@ import imageUrlBuilder from '@sanity/image-url'
 import { allContentQuery } from './queries'
 
 export const getSanityConfig = () => {
-  const customProjectId = typeof window !== 'undefined' ? localStorage.getItem('csk_sanity_project_id') : null
-  const customDataset = typeof window !== 'undefined' ? localStorage.getItem('csk_sanity_dataset') : null
-
-  const effectiveProjectId = (customProjectId && customProjectId !== 'ieeecskc')
-    ? customProjectId
-    : (import.meta.env.VITE_SANITY_PROJECT_ID || 'kvtr8mms')
-
-  const effectiveDataset = customDataset || import.meta.env.VITE_SANITY_DATASET || 'production'
+  const projectId = import.meta.env.VITE_SANITY_PROJECT_ID || ''
+  const dataset = import.meta.env.VITE_SANITY_DATASET || ''
 
   return {
-    projectId: effectiveProjectId,
-    dataset: effectiveDataset,
+    projectId,
+    dataset,
     apiVersion: import.meta.env.VITE_SANITY_API_VERSION || '2024-01-01',
-    useCdn: false, 
+    timeout: Number(import.meta.env.VITE_SANITY_TIMEOUT_MS) || 8000,
+    useCdn: false,
+    configured: Boolean(projectId && dataset),
   }
 }
 
 export const getClient = () => createClient(getSanityConfig())
-export const sanityClient = getClient()
 
 export function urlFor(source) {
   if (!source) return null
@@ -41,9 +36,19 @@ export function urlFor(source) {
 export async function fetchSanityContent() {
   const config = getSanityConfig()
 
+  if (!config.configured) {
+    return {
+      data: null,
+      isLive: false,
+      projectId: config.projectId,
+      dataset: config.dataset,
+      message: 'Sanity is not configured. Set VITE_SANITY_PROJECT_ID and VITE_SANITY_DATASET.',
+    }
+  }
+
   try {
     const client = getClient()
-    const result = await client.fetch(allContentQuery)
+    const result = await client.fetch(allContentQuery, {}, { timeout: config.timeout })
 
     return {
       data: {
