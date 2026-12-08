@@ -1,50 +1,88 @@
-# IEEE Computer Society Kerala Chapter — Sanity Studio Dashboard
+# IEEE Computer Society Kerala Chapter — Sanity Studio
 
-This is the dedicated **Sanity Studio (CMS Dashboard)** for managing all content, stories, images, events, and office bearers for the IEEE Computer Society Kerala Chapter website.
+Sanity Studio for the IEEE Computer Society Kerala Chapter website. Editors manage site settings, the hero section, legacy story chapters, pillars, statistics, events, team members and gallery images here.
 
-> **Headless CMS Architecture**:
-> Sanity is NOT a backend server. It is a hosted Content Lake with real-time GROQ APIs. The website stores no content internally; the React frontend queries Sanity directly via `@sanity/client`.
+## Requirements
 
----
+- Node.js 20 or newer
+- A Sanity project with the `production` dataset (or another dataset of your choice)
+- React 19.3 and `styled-components` 6.5 are installed through `package.json`
 
-## 🛠️ What's Inside
+`@sanity/vision` and `sanity` are both pinned to `6.18.0` so the Studio stays on a compatible pair. `sanity@6.28.0` currently asks for an unpublished `@portabletext/editor@^8.3.0`, so it cannot be installed cleanly.
 
-- **Desk Structure**:
-  - ⚙️ **Site Settings** (Meta description, chapter titles, social URLs, logo)
-  - 🌟 **Hero Section** (Badges, headlines, accents, CTAs, marquee tags)
-  - 📖 **Legacy Story Chapters** (40+ years history milestones, photos, accent callouts)
-  - 🏛️ **Pillars / What We Do** (Learn, Build, Connect, Grow, Belong cards)
-  - 📊 **Key Statistics** (Years of legacy, chapters, events, member counters)
-  - 📅 **Upcoming Events** (Workshops, hackathons, lectures, dates, tags)
-  - 👥 **Leadership & Office Bearers** (Professional Execom, Student Leadership, GSAC with designations, institutions, photos)
-  - 🖼️ **Gallery Photos** (Photos with tags, categories, captions)
-- **Vision Tool**: Real-time GROQ query playground to test queries before running in frontend.
-- **Seeding Script**: Instant seed script (`scripts/seed.js`) with `seedData.json`.
+## Setup
 
----
-
-## 🚀 Getting Started
-
-### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Configure Sanity Project ID
 Copy `.env.example` to `.env`:
+
 ```bash
 SANITY_STUDIO_PROJECT_ID=your_project_id
 SANITY_STUDIO_DATASET=production
+SANITY_STUDIO_API_VERSION=2024-01-01
+SANITY_API_TOKEN=
 ```
-*(If you don't have a project ID yet, run `npx sanity init` or create a free project at [sanity.io/manage](https://www.sanity.io/manage)).*
 
-### 3. Start Sanity Studio Locally
-```bash
-npm run dev
-```
-Open **http://localhost:3333** to access the dashboard.
+- `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` are read by both `sanity.config.js` and `sanity.cli.ts`.
+- `SANITY_API_TOKEN` is only needed for `npm run seed`. Use a write token from [sanity.io/manage](https://www.sanity.io/manage) and never commit it.
+- `sanity.cli.ts` is the only CLI config file; there is no `sanity.cli.cjs`.
 
-### 4. Seed Initial Content to Sanity
+If you do not have a project yet, run `npx sanity init` or create one at [sanity.io/manage](https://www.sanity.io/manage).
+
+## Scripts
+
 ```bash
-SANITY_TOKEN="your_write_token" npm run seed
+npm run dev       # Studio at http://localhost:3333
+npm run build     # production Studio bundle
+npm run deploy    # deploy the Studio to sanity.studio
+npm run seed      # create the singleton siteSettings and hero documents
 ```
+
+## Content structure
+
+| Document | Purpose |
+| --- | --- |
+| `siteSettings` | Site title, chapter name, meta description, logos, membership URL, social links |
+| `hero` | Badge, headline, subtitle, CTAs, marquee keywords |
+| `storyChapter` | Ordered legacy milestones with image and alt text |
+| `pillar` | "What We Do" cards |
+| `stat` | Animated counters |
+| `event` | Upcoming events |
+| `teamMember` | Professional Execom, student leadership and GSAC members |
+| `galleryItem` | Filterable gallery photos |
+
+`siteSettings` and `hero` are fixed singleton document IDs (`siteSettings`, `hero`), which is why the Studio desk shows them as single entries.
+
+## Seeding
+
+The seed script creates only `siteSettings` and `hero` with clearly marked placeholder text. It intentionally does not create fake people, events or gallery items. Real content should be added in the Studio.
+
+```bash
+# PowerShell
+$env:SANITY_STUDIO_PROJECT_ID="your_project_id"
+$env:SANITY_STUDIO_DATASET="production"
+$env:SANITY_API_TOKEN="your_write_token"
+npm run seed
+```
+
+```bash
+# macOS/Linux
+SANITY_STUDIO_PROJECT_ID=your_project_id \
+SANITY_STUDIO_DATASET=production \
+SANITY_API_TOKEN=your_write_token \
+npm run seed
+```
+
+Behaviour:
+
+- Requires `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET`; it does not guess a dataset.
+- Uses stable IDs (`siteSettings`, `hero`).
+- Uses `createIfNotExists` by default, so existing documents are not overwritten.
+- `npm run seed -- --overwrite` switches to `createOrReplace`.
+- Image fields are not seeded because they need uploaded assets.
+
+## Frontend connection
+
+The React app reads the same project and dataset through `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET` in `../frontend/.env`. The frontend is read-only; the write token stays in this Studio project's environment.

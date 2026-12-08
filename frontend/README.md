@@ -1,48 +1,66 @@
-# IEEE Computer Society Kerala Chapter — React Frontend Redesign
+# IEEE Computer Society Kerala Chapter — React Frontend
 
-A fresh, modern React redesign of the **IEEE Computer Society Kerala Chapter** website, completely decoupled from local hardcoded content and powered by **Sanity Content Lake**.
+React + Vite frontend for the IEEE Computer Society Kerala Chapter website. Content is authored in Sanity Studio and fetched from the Sanity Content Lake at runtime.
 
----
+## Architecture
 
-## 🌟 Architecture & Headless Concept
+- **Sanity is the only content source.** There is no bundled fallback content and no localStorage override.
+- `src/lib/sanity/` owns everything Sanity-specific:
+  - `config.js` — reads `VITE_` environment variables.
+  - `client.js` — creates the read-only client.
+  - `queries.js` — GROQ queries for each section.
+  - `images.js` — converts Sanity image references to URLs.
+  - `fetchSiteContent.js` — fetches and normalises the whole page.
+- `src/hooks/useSiteContent.js` is the single entry point used by the app. It returns `{ data, status, source }`, where `status` is `loading`, `ready` or `error`.
+- Components receive normalised data as props. They do not import the Sanity client and do not generate image URLs themselves.
+- If Sanity is unconfigured, unreachable or times out, `status` becomes `error` and the data-driven sections render empty. The page does not substitute placeholder content.
 
-- **React + Vite**: High performance, modern developer experience.
-- **Sanity Content Lake**: All texts, images, team rosters, events, pillars, and legacy chapters are queried live via `@sanity/client` using GROQ.
-- **Zero Local Database / No Backend**: The frontend stores no data. It communicates directly with Sanity's API.
-- **Medium-Level Animations**:
-  - Smooth preloader counter with curtain reveal.
-  - Infinite event photo marquee ribbon with glass acrylic frost.
-  - Interactive legacy story explorer with image crossfading.
-  - Filterable gallery grid with smooth transitions.
-  - Animated statistics counters.
-  - Collapsible leadership accordions with photo avatars.
-  - Confetti burst on membership engagement.
-- **Design & Typography**:
-  - `Anybody` (geometric variable grotesk display).
-  - `Italiana` (high-contrast display serif italic accent).
-  - `Urbanist` (clean modern body).
-  - Warm paper/ink palette with full light and dark mode support.
+### Content sections
 
----
+`settings`, `hero`, `storyChapters`, `pillars`, `stats`, `events`, `teamMembers`, `galleryItems`.
 
-## 🚀 Running the Frontend
+All image fields are converted to plain URL strings in `fetchSiteContent.js` before they reach a component.
 
-### 1. Install Dependencies
+## Setup
+
 ```bash
-cd frontend
 npm install
 ```
 
-### 2. Configure Sanity (Optional)
-Edit `.env` or click the **"Sanity Mode"** status pill in the top navigation bar to connect your live Sanity `projectId`.
+Copy `.env.example` to `.env` and fill in the project details:
 
 ```bash
-VITE_SANITY_PROJECT_ID=your_sanity_project_id
+VITE_SANITY_PROJECT_ID=your_project_id
 VITE_SANITY_DATASET=production
+VITE_SANITY_API_VERSION=2024-01-01
+VITE_SANITY_TIMEOUT_MS=8000
 ```
 
-### 3. Start the Dev Server
+The frontend only needs a public dataset. Never put a Sanity write token in a `VITE_` variable.
+
+## Scripts
+
 ```bash
-npm run dev
+npm run dev       # Vite dev server, http://localhost:5173
+npm run build     # production build, output in dist/
+npm run preview   # serve the production build locally
 ```
-Open **http://localhost:5173** in your browser.
+
+## Project layout
+
+```text
+src/
+  components/        presentational sections (props only)
+  hooks/
+    useSiteContent.js  fetch state for the whole page
+    useTheme.js        light/dark theme
+  lib/sanity/        Sanity client, queries, images, normalisation
+  App.jsx            wires the hook to the sections
+  index.css          global styles and theme
+```
+
+## Notes
+
+- The theme toggle stores only the visitor's colour preference in localStorage.
+- `data-content-status` and `data-content-source` are set on `.site-wrapper` for debugging.
+- Studio setup, content authoring and seeding are documented in `../sanity-studio/README.md`.
