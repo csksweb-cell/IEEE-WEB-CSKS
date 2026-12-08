@@ -18,7 +18,7 @@ export default function StoryLegacy({ chapters }) {
 
   if (!items.length) return null
 
-  const imageSrc = activeChapter?.image || '/assets/img/placeholder.svg'
+  const imageSrc = activeChapter?.image
 
   return (
     <section className="section" id="story">
@@ -37,15 +37,17 @@ export default function StoryLegacy({ chapters }) {
               0{activeChapter.step ?? activeIndex + 1} / 0{items.length}
             </span>
             <AnimatePresence mode="wait">
-              <motion.img
-                key={activeIndex}
-                src={imageSrc}
-                alt={activeChapter.imageAlt ?? activeChapter.titlePrefix ?? 'Story milestone'}
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-              />
+              {imageSrc && (
+                <motion.img
+                  key={activeIndex}
+                  src={imageSrc}
+                  alt={activeChapter.imageAlt ?? activeChapter.titlePrefix ?? 'Story milestone'}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5 }}
+                />
+              )}
             </AnimatePresence>
           </div>
 

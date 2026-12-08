@@ -20,12 +20,12 @@ export default function Events({ events }) {
 
         <div className="events-grid">
           {events.map((event) => {
-            const coverSrc = event.coverImage || '/assets/img/placeholder.svg'
-
             return (
               <article key={event._id || event.title} className="event-card">
                 <div className="event-thumb">
-                  <img src={coverSrc} alt={event.title} loading="lazy" />
+                  {event.coverImage && (
+                    <img src={event.coverImage} alt={event.title} loading="lazy" />
+                  )}
                   <span className="ev-pill">{event.category}</span>
                 </div>
                 <div className="event-body">
