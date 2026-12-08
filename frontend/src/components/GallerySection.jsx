@@ -24,13 +24,19 @@ export default function GallerySection({ items }) {
   return (
     <section className="section" id="gallery">
       <div className="wrap">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.5rem' }}>
+        <motion.div
+          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.5rem' }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div>
             <h2 className="h-sec" style={{ marginTop: '0.8rem' }}>
               Every story, <em>together</em>.
             </h2>
           </div>
-        </div>
+        </motion.div>
 
         <motion.div layout className="gallery-grid">
           <AnimatePresence>
@@ -42,10 +48,11 @@ export default function GallerySection({ items }) {
                 <motion.div
                   key={item._id || item.title}
                   layout
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.25 }}
+                  exit={{ opacity: 0, scale: 0.92 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -6 }}
                   className="gallery-card"
                 >
                   <img src={src} alt={item.title || ''} loading="lazy" />

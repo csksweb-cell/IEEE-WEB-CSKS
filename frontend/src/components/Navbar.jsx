@@ -1,18 +1,11 @@
 import React from 'react'
-
+import { motion } from "framer-motion";
 export default function Navbar({ settings, activePage, onNavigate, onOpenMoreAbout, moreAboutBtnRef }) {
   const logoSrc = settings?.logoRound
 
   return (
     <header className="nav-header">
       <div className="wrap">
-        <div className="nav-bar">
-          <div className="nav-brand">
-            {logoSrc && (
-              <img src={logoSrc} alt="IEEE CS Logo" className="nav-brand-logo" />
-            )}
-            <h1 className="nav-heading">IEEE Computer Society Kerala Chapter</h1>
-          </div>
 
           <nav className="nav-links" aria-label="Primary navigation">
             <a
@@ -78,22 +71,7 @@ export default function Navbar({ settings, activePage, onNavigate, onOpenMoreAbo
             <a href="#community">Connect</a>
           </nav>
 
-          <button
-            ref={moreAboutBtnRef}
-            type="button"
-            className="btn btn-ghost nav-more-btn"
-            onClick={onOpenMoreAbout}
-            aria-label="More about us"
-          >
-            <span className="nav-more-label">More about us</span>
-            <span className="nav-more-hamburger" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-            </span>
-          </button>
         </div>
-      </div>
     </header>
   )
 }

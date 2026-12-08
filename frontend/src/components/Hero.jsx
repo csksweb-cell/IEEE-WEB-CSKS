@@ -9,6 +9,26 @@ export default function Hero({ hero, galleryItems }) {
     ? [...galleryItems, ...galleryItems]
     : []
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.1,
+      },
+    },
+  }
+
+  const childVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+    },
+  }
+
   return (
     <section className="hero" id="top">
 
@@ -34,19 +54,18 @@ export default function Hero({ hero, galleryItems }) {
       <div className="wrap">
         <motion.div
           className="hero-content"
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
         >
           {(hero?.titleLine1 || hero?.titleAccent || hero?.titleLine2) && (
-            <h1>
+            <motion.h1 variants={childVariants}>
               {hero.titleLine1 && <span>{hero.titleLine1} </span>}
               {hero.titleAccent && <span className="accent">{hero.titleAccent} </span>}
               {hero.titleLine2 && <span>{hero.titleLine2}</span>}
-            </h1>
+            </motion.h1>
           )}
 
-          {hero?.subtitle && <p className="hero-sub">{hero.subtitle}</p>}
         </motion.div>
       </div>
     </section>
