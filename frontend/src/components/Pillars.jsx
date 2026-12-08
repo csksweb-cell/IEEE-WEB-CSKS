@@ -46,7 +46,7 @@ export default function Pillars({ pillars }) {
                   <IconComponent size={24} />
                 </div>
                 <div>
-                  <div className="p-tag">{pillar.tag}</div>
+                  <div className="p-tag">{pillar.tag?.replace(/\s*[—–-]\s*/g, ' ')}</div>
                   <h3 className="p-title">
                     {pillar.title?.replace(/distinguished lectures/gi, 'Networking')}
                   </h3>

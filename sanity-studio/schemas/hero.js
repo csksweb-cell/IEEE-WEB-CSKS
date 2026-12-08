@@ -1,6 +1,6 @@
 export default {
   name: 'hero',
-  title: 'Hero Section',
+  title: 'Home Page Content',
   type: 'document',
   fields: [
     {

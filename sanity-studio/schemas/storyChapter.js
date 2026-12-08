@@ -1,6 +1,6 @@
 export default {
   name: 'storyChapter',
-  title: 'Legacy Story Chapter',
+  title: 'About Us Carousel Images',
   type: 'document',
   orderings: [
     {

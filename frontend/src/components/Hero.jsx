@@ -66,6 +66,12 @@ export default function Hero({ hero, galleryItems }) {
             </motion.h1>
           )}
 
+          {hero?.subtitle && (
+            <motion.p variants={childVariants} className="hero-sub">
+              {hero.subtitle}
+            </motion.p>
+          )}
+
         </motion.div>
       </div>
     </section>

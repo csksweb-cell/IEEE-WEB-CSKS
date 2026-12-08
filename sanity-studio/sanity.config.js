@@ -25,7 +25,7 @@ export default defineConfig({
                   .documentId('siteSettings')
               ),
             S.listItem()
-              .title('Hero Section')
+              .title('Home Page Content')
               .id('hero')
               .child(
                 S.document()
@@ -33,9 +33,8 @@ export default defineConfig({
                   .documentId('hero')
               ),
             S.divider(),
-            S.documentTypeListItem('storyChapter').title('Legacy Story Chapters'),
-            S.documentTypeListItem('pillar').title('Pillars (What We Do)'),
-            S.documentTypeListItem('stat').title('Key Statistics'),
+            S.documentTypeListItem('storyChapter').title('About Us Carousel Images'),
+            S.documentTypeListItem('pillar').title('Home Page What We Do'),
             S.documentTypeListItem('event').title('Upcoming Events'),
             S.documentTypeListItem('teamMember').title('Leadership & Office Bearers'),
             S.documentTypeListItem('galleryItem').title('Gallery Photos'),

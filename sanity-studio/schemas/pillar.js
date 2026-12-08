@@ -1,6 +1,6 @@
 export default {
   name: 'pillar',
-  title: 'Pillar (What We Do)',
+  title: 'Home Page What We Do',
   type: 'document',
   orderings: [
     {
