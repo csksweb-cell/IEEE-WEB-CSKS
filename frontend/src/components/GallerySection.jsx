@@ -1,17 +1,26 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { urlFor } from '../sanity/client'
 
 export default function GallerySection({ items }) {
-  if (!items || items.length === 0) return null
-
+  const safeItems = items ?? []
   const [activeCategory, setActiveCategory] = useState('All')
-  const categories = ['All', ...new Set(items.map((item) => item.category).filter(Boolean))]
+
+  useEffect(() => {
+    if (activeCategory === 'All') return
+
+    const stillExists = safeItems.some((item) => item.category === activeCategory)
+    if (!stillExists) setActiveCategory('All')
+  }, [activeCategory, safeItems])
+
+  if (!safeItems.length) return null
+
+  const categories = ['All', ...new Set(safeItems.map((item) => item.category).filter(Boolean))]
 
   const filteredItems =
     activeCategory === 'All'
-      ? items
-      : items.filter((item) => item.category === activeCategory)
+      ? safeItems
+      : safeItems.filter((item) => item.category === activeCategory)
 
   return (
     <section className="section" id="gallery" style={{ paddingTop: '2rem' }}>

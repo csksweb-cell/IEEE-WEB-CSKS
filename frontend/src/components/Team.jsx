@@ -16,13 +16,13 @@ const getInitials = (name = '') => {
 }
 
 export default function Team({ members }) {
-  if (!members || members.length === 0) return null
-
   const [openGroups, setOpenGroups] = useState({
     execom: true,
     student: false,
     gsac: false,
   })
+
+  if (!members || members.length === 0) return null
 
   const toggleGroup = (cat) => {
     setOpenGroups((prev) => ({ ...prev, [cat]: !prev[cat] }))
