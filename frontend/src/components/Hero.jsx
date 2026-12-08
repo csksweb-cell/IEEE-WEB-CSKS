@@ -1,6 +1,5 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { urlFor } from '../sanity/client'
 
 export default function Hero({ hero, galleryItems }) {
   
@@ -17,7 +16,7 @@ export default function Hero({ hero, galleryItems }) {
         <div className="hero-track-wrap">
           <div className="hero-track">
             {slides.map((slide, i) => {
-              const imgSrc = urlFor(slide.image)
+              const imgSrc = slide.image
               if (!imgSrc) return null
               return (
                 <div key={i} className="hero-slide">

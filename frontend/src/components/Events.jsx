@@ -1,5 +1,4 @@
 import React from 'react'
-import { urlFor } from '../sanity/client'
 
 export default function Events({ events }) {
   if (!events || events.length === 0) return null
@@ -21,7 +20,7 @@ export default function Events({ events }) {
 
         <div className="events-grid">
           {events.map((event) => {
-            const coverSrc = urlFor(event.coverImage)
+            const coverSrc = event.coverImage || '/assets/img/placeholder.svg'
 
             return (
               <article key={event._id || event.title} className="event-card">

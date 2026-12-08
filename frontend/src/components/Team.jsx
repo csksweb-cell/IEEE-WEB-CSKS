@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import { urlFor } from '../sanity/client'
 
 const CATEGORY_TITLES = {
   execom: 'Professional Execom',
@@ -76,21 +75,22 @@ export default function Team({ members }) {
               {isOpen && (
                 <div className="team-grid">
                   {list.map((person) => {
-                    const photoUrl = urlFor(person.photo)
+                    const photoUrl = person.photo
 
                     return (
                       <article key={person._id || person.name} className="person-card">
                         <div className="person-avatar">
                           <span>{getInitials(person.name)}</span>
-                          <img
-                            src={photoUrl}
-                            alt={person.name}
-                            loading="lazy"
-                            onError={(e) => {
-                              
-                              e.currentTarget.style.display = 'none'
-                            }}
-                          />
+                          {photoUrl && (
+                            <img
+                              src={photoUrl}
+                              alt={person.name}
+                              loading="lazy"
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none'
+                              }}
+                            />
+                          )}
                         </div>
                         <div className="person-info">
                           <span className="p-name">{person.name}</span>

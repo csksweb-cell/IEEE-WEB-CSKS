@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { urlFor } from '../sanity/client'
 
 export default function GallerySection({ items }) {
   const safeItems = items ?? []
@@ -9,9 +8,9 @@ export default function GallerySection({ items }) {
   useEffect(() => {
     if (activeCategory === 'All') return
 
-    const stillExists = safeItems.some((item) => item.category === activeCategory)
+    const stillExists = (items ?? []).some((item) => item.category === activeCategory)
     if (!stillExists) setActiveCategory('All')
-  }, [activeCategory, safeItems])
+  }, [activeCategory, items])
 
   if (!safeItems.length) return null
 
@@ -62,7 +61,7 @@ export default function GallerySection({ items }) {
         <motion.div layout className="gallery-grid">
           <AnimatePresence>
             {filteredItems.map((item) => {
-              const src = urlFor(item.image)
+              const src = item.image
               if (!src) return null
 
               return (

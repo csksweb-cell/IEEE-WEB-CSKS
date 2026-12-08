@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronRight, ChevronLeft } from 'lucide-react'
-import { urlFor } from '../sanity/client'
 
 export default function StoryLegacy({ chapters }) {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -19,7 +18,7 @@ export default function StoryLegacy({ chapters }) {
 
   if (!items.length) return null
 
-  const imageSrc = urlFor(activeChapter?.image)
+  const imageSrc = activeChapter?.image || '/assets/img/placeholder.svg'
 
   return (
     <section className="section" id="story">

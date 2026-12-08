@@ -1,9 +1,8 @@
 import React from 'react'
 import { Sun, Moon } from 'lucide-react'
-import { urlFor } from '../sanity/client'
 
 export default function Navbar({ settings, theme, toggleTheme }) {
-  const logoSrc = urlFor(settings?.logoRound)
+  const logoSrc = settings?.logoRound
 
   return (
     <header className="nav-header">

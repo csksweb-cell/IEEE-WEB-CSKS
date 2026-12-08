@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useTheme } from './hooks/useTheme'
-import { useSanityData } from './hooks/useSanityData'
+import { useSiteContent } from './hooks/useSiteContent'
 import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -16,7 +16,7 @@ import Footer from './components/Footer'
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
-  const { data } = useSanityData()
+  const { data, status, source } = useSiteContent()
   const [preloaderDone, setPreloaderDone] = useState(false)
 
   const settings      = data?.settings      ?? null
@@ -33,7 +33,11 @@ export default function App() {
       
       {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
 
-      <div className="site-wrapper">
+      <div
+        className="site-wrapper"
+        data-content-status={status}
+        data-content-source={source ?? 'none'}
+      >
         <Navbar
           settings={settings}
           theme={theme}

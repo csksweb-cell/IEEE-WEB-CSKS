@@ -1,10 +1,9 @@
 import React from 'react'
 import { Linkedin, Instagram, Youtube, Twitter } from 'lucide-react'
-import { urlFor } from '../sanity/client'
 
 export default function Footer({ settings }) {
   const currentYear = new Date().getFullYear()
-  const logoFull = urlFor(settings?.logo)
+  const logoFull = settings?.logo
   const social = settings?.socialLinks
 
   return (
