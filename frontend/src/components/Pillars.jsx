@@ -16,12 +16,11 @@ export default function Pillars({ pillars }) {
     <section className="section" id="work">
       <div className="wrap">
         <div>
-          <span className="eyebrow">What we do</span>
           <h2 className="h-sec" style={{ marginTop: '0.8rem' }}>
             Built for every <em>stage</em><br />of the journey.
           </h2>
           <p className="lead" style={{ marginTop: '1rem' }}>
-            Whether you are writing your first line of code at eighteen or leading an engineering org at forty — there is a room here with your name on it.
+            Whether you are writing your first line of code at eighteen or leading an engineering org at forty, there is a room here with your name on it.
           </p>
         </div>
 
@@ -40,8 +39,14 @@ export default function Pillars({ pillars }) {
                 </div>
                 <div>
                   <div className="p-tag">{pillar.tag}</div>
-                  <h3 className="p-title">{pillar.title}</h3>
-                  <p>{pillar.description}</p>
+                  <h3 className="p-title">
+                    {pillar.title?.replace(/distinguished lectures/gi, 'Networking')}
+                  </h3>
+                  <p>
+                    {pillar.description
+                      ?.replace(/distinguished lectures/gi, 'Networking')
+                      .replace(/\s*[—–-]\s*/g, ' ')}
+                  </p>
                 </div>
               </div>
             )

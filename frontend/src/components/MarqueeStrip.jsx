@@ -1,11 +1,9 @@
 import React from 'react'
 
 export default function MarqueeStrip({ keywords }) {
-  const items = keywords?.length
-    ? keywords
-    : ['Workshops', 'Hackathons', 'Distinguished Lectures', 'Student Branches', 'Research', 'Mentorship']
+  if (!keywords?.length) return null
 
-  const loopItems = [...items, ...items, ...items, ...items]
+  const loopItems = [...keywords, ...keywords, ...keywords, ...keywords]
 
   return (
     <div className="strip" aria-hidden="true">

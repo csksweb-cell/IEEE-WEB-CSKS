@@ -22,40 +22,14 @@ export default function GallerySection({ items }) {
       : safeItems.filter((item) => item.category === activeCategory)
 
   return (
-    <section className="section" id="gallery" style={{ paddingTop: '2rem' }}>
+    <section className="section" id="gallery">
       <div className="wrap">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.5rem' }}>
           <div>
-            <span className="eyebrow">Moments in frame</span>
             <h2 className="h-sec" style={{ marginTop: '0.8rem' }}>
               Every story, <em>together</em>.
             </h2>
           </div>
-
-          {categories.length > 2 && (
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  style={{
-                    padding: '0.45rem 1rem',
-                    borderRadius: '999px',
-                    fontSize: '0.8rem',
-                    fontFamily: 'var(--font-display)',
-                    fontWeight: 700,
-                    border: '1px solid var(--line)',
-                    background: activeCategory === cat ? 'var(--amber)' : 'var(--card)',
-                    color: activeCategory === cat ? '#1a1611' : 'var(--ink-soft)',
-                    transition: 'all 0.2s',
-                    cursor: 'pointer',
-                  }}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
         <motion.div layout className="gallery-grid">

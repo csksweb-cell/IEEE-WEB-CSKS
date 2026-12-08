@@ -2,7 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 
 export default function Hero({ hero, galleryItems }) {
-  
+
   if (!hero && (!galleryItems || galleryItems.length === 0)) return null
 
   const slides = galleryItems && galleryItems.length > 0
@@ -11,7 +11,7 @@ export default function Hero({ hero, galleryItems }) {
 
   return (
     <section className="hero" id="top">
-      
+
       {slides.length > 0 && (
         <div className="hero-track-wrap">
           <div className="hero-track">
@@ -38,13 +38,6 @@ export default function Hero({ hero, galleryItems }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          {hero?.badge && (
-            <div className="hero-badge glass">
-              <span className="pulse"></span>
-              <span>{hero.badge}</span>
-            </div>
-          )}
-
           {(hero?.titleLine1 || hero?.titleAccent || hero?.titleLine2) && (
             <h1>
               {hero.titleLine1 && <span>{hero.titleLine1} </span>}
@@ -54,21 +47,6 @@ export default function Hero({ hero, galleryItems }) {
           )}
 
           {hero?.subtitle && <p className="hero-sub">{hero.subtitle}</p>}
-
-          {(hero?.primaryCtaText || hero?.secondaryCtaText) && (
-            <div className="hero-actions">
-              {hero.primaryCtaText && hero.primaryCtaLink && (
-                <a href={hero.primaryCtaLink} className="btn btn-primary">
-                  <span className="dot"></span> {hero.primaryCtaText}
-                </a>
-              )}
-              {hero.secondaryCtaText && hero.secondaryCtaLink && (
-                <a href={hero.secondaryCtaLink} className="btn btn-ghost">
-                  {hero.secondaryCtaText}
-                </a>
-              )}
-            </div>
-          )}
         </motion.div>
       </div>
     </section>

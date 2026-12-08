@@ -1,51 +1,97 @@
 import React from 'react'
-import { Sun, Moon } from 'lucide-react'
 
-export default function Navbar({ settings, theme, toggleTheme }) {
+export default function Navbar({ settings, activePage, onNavigate, onOpenMoreAbout, moreAboutBtnRef }) {
   const logoSrc = settings?.logoRound
 
   return (
     <header className="nav-header">
       <div className="wrap">
-        <div className="nav-pill glass">
-          <a href="#top" className="nav-logo" aria-label="IEEE CS Kerala Chapter">
-            {logoSrc && <img src={logoSrc} alt="IEEE CS Logo" />}
-            <div className="nl-txt">
-              {settings?.title && <b>{settings.title}</b>}
-              <span>Kerala Chapter</span>
-            </div>
-          </a>
+        <div className="nav-bar">
+          <div className="nav-brand">
+            {logoSrc && (
+              <img src={logoSrc} alt="IEEE CS Logo" className="nav-brand-logo" />
+            )}
+            <h1 className="nav-heading">IEEE Computer Society Kerala Chapter</h1>
+          </div>
 
-          <nav className="nav-links">
-            <a href="#story">Legacy</a>
-            <a href="#work">What we do</a>
-            <a href="#events">Events</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#team">Team</a>
-            <a href="#community">Community</a>
+          <nav className="nav-links" aria-label="Primary navigation">
+            <a
+              href="#top"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('home')
+                }
+              }}
+              aria-current={activePage === 'home' ? 'page' : undefined}
+            >
+              Home
+            </a>
+            <a
+              href="#about"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('about')
+                }
+              }}
+              aria-current={activePage === 'about' ? 'page' : undefined}
+            >
+              About Us
+            </a>
+            <a
+              href="#events"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('events')
+                }
+              }}
+              aria-current={activePage === 'events' ? 'page' : undefined}
+            >
+              Events
+            </a>
+            <a
+              href="#gallery"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('gallery')
+                }
+              }}
+              aria-current={activePage === 'gallery' ? 'page' : undefined}
+            >
+              Gallery
+            </a>
+            <a
+              href="#team"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('team')
+                }
+              }}
+              aria-current={activePage === 'team' ? 'page' : undefined}
+            >
+              Team
+            </a>
+            <a href="#community">Connect</a>
           </nav>
 
-          <div className="nav-right">
-            <button
-              className="theme-btn"
-              onClick={toggleTheme}
-              aria-label="Toggle light and dark theme"
-            >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-
-            {settings?.membershipUrl && (
-              <a
-                href={settings.membershipUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-primary"
-                style={{ padding: '0.65rem 1.35rem', fontSize: '0.84rem' }}
-              >
-                <span className="dot"></span> Join us
-              </a>
-            )}
-          </div>
+          <button
+            ref={moreAboutBtnRef}
+            type="button"
+            className="btn btn-ghost nav-more-btn"
+            onClick={onOpenMoreAbout}
+            aria-label="More about us"
+          >
+            <span className="nav-more-label">More about us</span>
+            <span className="nav-more-hamburger" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
         </div>
       </div>
     </header>

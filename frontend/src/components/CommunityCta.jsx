@@ -24,7 +24,7 @@ export default function CommunityCta({ settings }) {
             Come build the<br />next <em>decade</em>.
           </h2>
           <p>
-            Students, professionals, tinkerers and veterans — IEEE CSKC is where the state's computing story keeps getting written. Add your chapter.
+            Students, professionals, tinkerers and veterans, IEEE CSKC is where the state's computing story keeps getting written. Add your chapter.
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             {settings.membershipUrl && (
@@ -38,9 +38,6 @@ export default function CommunityCta({ settings }) {
                 <span className="dot"></span> Become a member
               </a>
             )}
-            <a href="#events" className="btn btn-ghost">
-              Attend an event
-            </a>
           </div>
         </div>
       </div>
