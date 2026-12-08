@@ -2,7 +2,7 @@ import { defineCliConfig } from "sanity/cli";
 
 export default defineCliConfig({
   api: {
-    projectId: "kvtr8mms",
-    dataset: "production",
+    projectId: process.env.SANITY_STUDIO_PROJECT_ID || "kvtr8mms",
+    dataset: process.env.SANITY_STUDIO_DATASET || "production",
   },
 });
