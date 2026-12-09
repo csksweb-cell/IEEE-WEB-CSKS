@@ -2395,3 +2395,113 @@ html[data-theme='dark'] .event-posters-heading em {
   background: var(--ink);
   border: none;
 }
+
+
+.ongoing-long-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.5rem;
+  font-size: 1rem;
+}
+
+.ongoing-long-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ongoing-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  animation: ongoingPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ongoingPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}
+
+
+.ongoing-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  animation: ongoingPulse 1.6s ease-in-out infinite;
+}
+
+.ongoing-live-badge .ongoing-pulse-dot {
+  animation: none;
+}
+
+
+/* Ongoing Events Page */
+.ongoing-page {
+  padding-top: calc(var(--nav-h) + 3.5rem);
+  min-height: calc(100vh - 80px);
+}
+
+.ongoing-page-head {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.ongoing-page-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ongoing-page-card {
+  width: min(720px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+}
+
+.ongoing-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.ongoing-page-date {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.ongoing-page-poster {
+  width: 100%;
+  max-width: 560px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+
+
+.strip-inner {
+  padding-bottom: 3rem;
+  animation: stripLoop 14s linear infinite;
+}

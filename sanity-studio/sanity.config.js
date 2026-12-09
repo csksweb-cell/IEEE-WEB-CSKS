@@ -41,7 +41,7 @@ export default defineConfig({
                   .documentId('homeStatistics')
               ),
             S.divider(),
-            S.documentTypeListItem('ongoingEvent').title('Home Page Ongoing Events'),
+            S.documentTypeListItem('ongoingEvent').title('Ongoing Events'),
             S.documentTypeListItem('storyChapter').title('About Us Carousel Images'),
             S.documentTypeListItem('pillar').title('Home Page What We Do'),
             S.documentTypeListItem('event').title('Events'),

@@ -1,6 +1,6 @@
 export default {
   name: 'ongoingEvent',
-  title: 'Home Page Ongoing Events',
+  title: 'Ongoing Events',
   type: 'document',
   orderings: [
     {
@@ -12,35 +12,35 @@ export default {
   fields: [
     {
       name: 'title',
-      title: 'Event Title (e.g. "AKCSSC")',
+      title: 'Event Heading Name',
       type: 'string',
       validation: (Rule) => Rule.required(),
     },
     {
       name: 'subtitle',
-      title: 'Subtitle / Date / Venue (optional)',
+      title: 'Subtitle',
       type: 'string',
     },
     {
       name: 'poster',
-      title: 'Event Poster',
+      title: 'Poster Image',
       type: 'image',
       options: { hotspot: true },
     },
     {
       name: 'buttonText',
-      title: 'Button Text',
+      title: 'Register Button Text',
       type: 'string',
       initialValue: 'Register',
     },
     {
       name: 'registrationLink',
-      title: 'Registration / Action Link',
+      title: 'Register Button Link',
       type: 'url',
     },
     {
       name: 'order',
-      title: 'Display Order',
+      title: 'Order',
       type: 'number',
     },
   ],

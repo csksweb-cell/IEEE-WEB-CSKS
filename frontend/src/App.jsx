@@ -14,6 +14,7 @@ import EventsPage from './components/EventsPage'
 import EventDetailPage from './components/EventDetailPage'
 import GallerySection from './components/GallerySection'
 import TeamPage from './components/TeamPage'
+import OngoingEventsPage from './components/OngoingEventsPage'
 
 export default function App() {
   const { data, status, source } = useSiteContent()
@@ -106,58 +107,29 @@ export default function App() {
             <GallerySection items={galleryItems} />
           ) : activePage === 'team' ? (
             <TeamPage members={teamMembers} />
+          ) : activePage === 'ongoing' ? (
+            <OngoingEventsPage ongoingEvents={ongoingList} settings={settings} />
           ) : (
             <>
               <Hero hero={hero} galleryItems={galleryItems} />
               <Stats statistics={homeStatistics} />
               <section className="section ongoing-section">
                 <div className="wrap">
-                  <div className="ongoing-card">
-                    <div className="ongoing-list">
-                      {ongoingList.map((item, idx) => {
-                        const href = item.registrationLink || settings?.membershipUrl || '#community'
-                        const isExternal = /^https?:\/\//i.test(href)
-
-                        return (
-                          <div key={item._id || item.title} className="ongoing-row">
-                            <div className="ongoing-left">
-                              {idx === 0 && <span className="eyebrow">Ongoing Events</span>}
-                              <div className="ongoing-main">
-                                <div className="ongoing-info">
-                                  <h2 className="ongoing-title">{item.title}</h2>
-                                  {item.subtitle && <p className="ongoing-sub">{item.subtitle}</p>}
-                                </div>
-                                <a
-                                  href={href}
-                                  target={isExternal ? '_blank' : undefined}
-                                  rel={isExternal ? 'noreferrer' : undefined}
-                                  className="btn btn-primary ongoing-btn"
-                                >
-                                  {item.buttonText || 'Register'}
-                                </a>
-                              </div>
-                            </div>
-                            {item.poster && (
-                              <img
-                                src={item.poster}
-                                alt={`${item.title} poster`}
-                                className="ongoing-poster"
-                                loading="lazy"
-                              />
-                            )}
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary ongoing-long-btn"
+                    onClick={() => handleNavigate('ongoing')}
+                  >
+                    <span className="ongoing-long-left">
+                      <span>Ongoing Events</span>
+                    </span>
+                    <span className="ongoing-live-badge" aria-hidden="true">
+                      <span className="ongoing-pulse-dot"></span>
+                      <span>Live</span>
+                    </span>
+                  </button>
                 </div>
               </section>
-              <EventsPage
-                events={events}
-                settings={settings}
-                onViewDetails={(ev) => handleViewEventDetails(ev, 'home')}
-                isHome
-              />
               <Pillars pillars={pillars} />
               <CommunityCta settings={settings} />
             </>
