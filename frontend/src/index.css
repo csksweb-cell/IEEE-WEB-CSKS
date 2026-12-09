@@ -519,7 +519,7 @@ html[data-theme='dark'] .status-pill {
   display: flex;
   gap: 1.5rem;
   position: absolute;
-  top: 50%;
+  top: calc(50% + 2.75rem);
   transform: translateY(-50%);
   animation: heroMarquee 42s linear infinite;
   opacity: 0.55;
