@@ -56,12 +56,6 @@ export default {
       type: 'url',
     },
     {
-      name: 'isOngoing',
-      title: 'Ongoing Event (show on Home Page)',
-      type: 'boolean',
-      initialValue: false,
-    },
-    {
       name: 'order',
       title: 'Order',
       type: 'number',

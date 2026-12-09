@@ -1,54 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { X } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { X, ArrowUpRight } from 'lucide-react'
 
-const EVENTS_LIST = [
-  {
-    id: 'akcssc',
-    title: 'AKCSSC',
-    description:
-      'All Kerala Computer Society Student Convention (AKCSSC) is the flagship annual gathering of IEEE Computer Society student members across Kerala, bringing together technical sessions, leadership workshops, and networking.',
-  },
-  {
-    id: 'bridge-the-gap',
-    title: 'Bridge the gap',
-    description:
-      'Bridge the Gap is a focused initiative designed to connect academic learning with industry expectations through hands-on sessions, mentorship, and practical engineering insights.',
-  },
-  {
-    id: 'slash-key',
-    title: 'Slash Key',
-    description:
-      'Slash Key is a flagship technical and coding event featuring competitive programming, problem-solving challenges, and developer-focused sessions for students across the chapter.',
-  },
-  {
-    id: 'colloqium',
-    title: 'Colloqium',
-    description:
-      'Colloqium brings together researchers, academics, and industry practitioners for in-depth technical discussions, paper presentations, and emerging computing trends.',
-  },
-  {
-    id: 'informatyka',
-    title: 'Informatyka',
-    description:
-      'Informatyka is a signature computing conclave celebrating innovation, technical quizzes, workshops, and collaborative learning among student branches in Kerala.',
-  },
-  {
-    id: 'sync',
-    title: 'Sync',
-    description:
-      'Sync is a chapter-wide coordination and community engagement programme that aligns student branch chapters, volunteers, and leadership teams for impactful annual initiatives.',
-  },
-  {
-    id: 'upskill',
-    title: 'UpSkill',
-    description:
-      'UpSkill is a series of structured technical workshops and bootcamps aimed at helping students and young professionals build in-demand skills in modern software and computing.',
-  },
-]
-
-export default function EventsPage({ settings }) {
+export default function EventsPage({ events, settings }) {
   const [selectedEvent, setSelectedEvent] = useState(null)
-  const logoSrc = settings?.logoRound
+  const fallbackLogo = settings?.logoRound
+  const eventsList = Array.isArray(events) ? events : []
 
   useEffect(() => {
     if (!selectedEvent) return
@@ -69,41 +26,81 @@ export default function EventsPage({ settings }) {
     }
   }, [selectedEvent])
 
+  const getEventCardImage = (ev) => ev?.logo || ev?.coverImage || fallbackLogo
+  const getEventPopupImage = (ev) => ev?.coverImage || ev?.logo || fallbackLogo
+
   return (
     <section className="section events-page">
       <div className="wrap">
-        <div className="events-page-head">
-          <h2 className="h-sec">Events</h2>
-        </div>
+        <motion.div
+          className="events-page-head"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className="eyebrow">Programmes &amp; Initiatives</span>
+          <h2 className="h-sec" style={{ marginTop: '0.6rem' }}>
+            Chapter <em>Events</em>
+          </h2>
+          <p className="events-page-sub">
+            Flagship conventions, technical workshops, coding sprints and community gatherings across Kerala.
+          </p>
+        </motion.div>
 
-        <div className="events-page-grid">
-          {EVENTS_LIST.map((ev) => (
-            <article key={ev.id} className="events-page-card">
-              <div className="events-page-card-top">
-                {logoSrc ? (
-                  <img
-                    src={logoSrc}
-                    alt={`${ev.title} logo`}
-                    className="events-page-logo"
-                  />
-                ) : (
-                  <div className="events-page-logo events-page-logo-fallback" aria-hidden="true">
-                    {ev.title.slice(0, 2).toUpperCase()}
+        {eventsList.length > 0 ? (
+          <div className="events-page-grid">
+            {eventsList.map((ev, idx) => {
+              const imgSrc = getEventCardImage(ev)
+              const initials = (ev.title || 'EV').slice(0, 2).toUpperCase()
+
+              return (
+                <motion.article
+                  key={ev._id || ev.title}
+                  className="events-page-card"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="events-page-card-top">
+                    <div className="events-page-logo-wrap">
+                      {imgSrc ? (
+                        <img
+                          src={imgSrc}
+                          alt={`${ev.title} logo`}
+                          className="events-page-logo"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="events-page-logo events-page-logo-fallback" aria-hidden="true">
+                          {initials}
+                        </div>
+                      )}
+                    </div>
+                    {(ev.category || ev.date) && (
+                      <span className="events-meta-pill">
+                        {[ev.category, ev.date].filter(Boolean).join(' · ')}
+                      </span>
+                    )}
+                    <h3 className="events-page-title">{ev.title}</h3>
                   </div>
-                )}
-                <h3 className="events-page-title">{ev.title}</h3>
-              </div>
 
-              <button
-                type="button"
-                className="btn btn-ghost events-know-btn"
-                onClick={() => setSelectedEvent(ev)}
-              >
-                Know more
-              </button>
-            </article>
-          ))}
-        </div>
+                  <button
+                    type="button"
+                    className="btn btn-ghost events-know-btn"
+                    onClick={() => setSelectedEvent(ev)}
+                  >
+                    Know more <ArrowUpRight size={15} />
+                  </button>
+                </motion.article>
+              )
+            })}
+          </div>
+        ) : (
+          <p className="team-page-empty" style={{ textAlign: 'center' }}>
+            No events listed yet.
+          </p>
+        )}
       </div>
 
       {selectedEvent && (
@@ -130,21 +127,44 @@ export default function EventsPage({ settings }) {
             </button>
 
             <div className="event-detail-body">
-              {logoSrc ? (
+              {getEventPopupImage(selectedEvent) ? (
                 <img
-                  src={logoSrc}
-                  alt={`${selectedEvent.title} logo`}
-                  className="events-page-logo"
+                  src={getEventPopupImage(selectedEvent)}
+                  alt={`${selectedEvent.title} cover image`}
+                  className="events-page-logo event-detail-logo"
                 />
               ) : (
-                <div className="events-page-logo events-page-logo-fallback" aria-hidden="true">
-                  {selectedEvent.title.slice(0, 2).toUpperCase()}
+                <div className="events-page-logo event-detail-logo events-page-logo-fallback" aria-hidden="true">
+                  {(selectedEvent.title || 'EV').slice(0, 2).toUpperCase()}
                 </div>
               )}
-              <h3 id="event-detail-title" className="event-detail-title">
-                {selectedEvent.title}
-              </h3>
-              <p className="event-detail-desc">{selectedEvent.description}</p>
+              <div className="event-detail-content">
+                {(selectedEvent.category || selectedEvent.date) && (
+                  <span className="events-meta-pill">
+                    {[selectedEvent.category, selectedEvent.date].filter(Boolean).join(' · ')}
+                  </span>
+                )}
+                <h3 id="event-detail-title" className="event-detail-title">
+                  {selectedEvent.title}
+                </h3>
+                <span className="event-detail-divider" aria-hidden="true"></span>
+                <p className="event-detail-desc">
+                  {selectedEvent.description ||
+                    (selectedEvent.metaTags?.length
+                      ? selectedEvent.metaTags.join(' · ')
+                      : 'Details coming soon.')}
+                </p>
+                {selectedEvent.link && (
+                  <a
+                    href={selectedEvent.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Register / Details <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>

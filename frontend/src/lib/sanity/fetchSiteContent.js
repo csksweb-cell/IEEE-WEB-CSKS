@@ -6,6 +6,8 @@ import { allContentQuery } from './queries'
 export const CONTENT_SECTIONS = [
   'settings',
   'hero',
+  'homeStatistics',
+  'ongoingEvents',
   'storyChapters',
   'pillars',
   'stats',
@@ -16,8 +18,9 @@ export const CONTENT_SECTIONS = [
 
 const IMAGE_FIELDS = {
   settings: ['logo', 'logoRound'],
+  ongoingEvents: ['poster'],
   storyChapters: ['image'],
-  events: ['coverImage'],
+  events: ['coverImage', 'logo'],
   teamMembers: ['photo'],
   galleryItems: ['image'],
 }
@@ -49,6 +52,8 @@ export function normalizeContent(result) {
   return {
     settings: normalizeDoc('settings', source.settings),
     hero: normalizeDoc('hero', source.hero),
+    homeStatistics: normalizeDoc('homeStatistics', source.homeStatistics),
+    ongoingEvents: normalizeList('ongoingEvents', source.ongoingEvents),
     storyChapters: normalizeList('storyChapters', source.storyChapters),
     pillars: normalizeList('pillars', source.pillars),
     stats: normalizeList('stats', source.stats),

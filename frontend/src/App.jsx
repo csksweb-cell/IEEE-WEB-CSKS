@@ -6,6 +6,7 @@ import MoreAboutModal from './components/MoreAboutModal'
 import Hero from './components/Hero'
 import MarqueeStrip from './components/MarqueeStrip'
 import Pillars from './components/Pillars'
+import Stats from './components/Stats'
 import CommunityCta from './components/CommunityCta'
 import Footer from './components/Footer'
 import AboutPage from './components/AboutPage'
@@ -27,12 +28,25 @@ export default function App() {
 
   const settings = data?.settings ?? null
   const hero = data?.hero ?? null
+  const homeStatistics = data?.homeStatistics ?? null
+  const ongoingEvents = data?.ongoingEvents ?? null
   const storyChapters = data?.storyChapters ?? null
   const galleryItems = data?.galleryItems ?? null
   const pillars = data?.pillars ?? null
   const stats = data?.stats ?? null
   const events = data?.events ?? null
   const teamMembers = data?.teamMembers ?? null
+  const ongoingList =
+    Array.isArray(ongoingEvents) && ongoingEvents.length > 0
+      ? ongoingEvents
+      : [
+          {
+            _id: 'fallback-ongoing',
+            title: 'AKCSSC',
+            buttonText: 'Register',
+            registrationLink: settings?.membershipUrl || '#community',
+          },
+        ]
 
   return (
     <>
@@ -65,7 +79,7 @@ export default function App() {
           {activePage === 'about' ? (
             <AboutPage storyChapters={storyChapters} settings={settings} />
           ) : activePage === 'events' ? (
-            <EventsPage settings={settings} />
+            <EventsPage events={events} settings={settings} />
           ) : activePage === 'gallery' ? (
             <GallerySection items={galleryItems} />
           ) : activePage === 'team' ? (
@@ -73,20 +87,45 @@ export default function App() {
           ) : (
             <>
               <Hero hero={hero} galleryItems={galleryItems} />
+              <Stats statistics={homeStatistics} />
               <section className="section ongoing-section">
                 <div className="wrap">
                   <div className="ongoing-card">
-                    <span className="eyebrow">Ongoing Events</span>
-                    <div className="ongoing-row">
-                      <h2 className="ongoing-title">AKCSSC</h2>
-                      <a
-                        href={settings?.membershipUrl || '#community'}
-                        target={settings?.membershipUrl ? '_blank' : undefined}
-                        rel={settings?.membershipUrl ? 'noreferrer' : undefined}
-                        className="btn btn-primary ongoing-btn"
-                      >
-                        Register
-                      </a>
+                    <div className="ongoing-list">
+                      {ongoingList.map((item, idx) => {
+                        const href = item.registrationLink || settings?.membershipUrl || '#community'
+                        const isExternal = /^https?:\/\//i.test(href)
+
+                        return (
+                          <div key={item._id || item.title} className="ongoing-row">
+                            <div className="ongoing-left">
+                              {idx === 0 && <span className="eyebrow">Ongoing Events</span>}
+                              <div className="ongoing-main">
+                                <div className="ongoing-info">
+                                  <h2 className="ongoing-title">{item.title}</h2>
+                                  {item.subtitle && <p className="ongoing-sub">{item.subtitle}</p>}
+                                </div>
+                                <a
+                                  href={href}
+                                  target={isExternal ? '_blank' : undefined}
+                                  rel={isExternal ? 'noreferrer' : undefined}
+                                  className="btn btn-primary ongoing-btn"
+                                >
+                                  {item.buttonText || 'Register'}
+                                </a>
+                              </div>
+                            </div>
+                            {item.poster && (
+                              <img
+                                src={item.poster}
+                                alt={`${item.title} poster`}
+                                className="ongoing-poster"
+                                loading="lazy"
+                              />
+                            )}
+                          </div>
+                        )
+                      })}
                     </div>
                   </div>
                 </div>

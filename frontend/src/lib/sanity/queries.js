@@ -21,6 +21,13 @@ export const heroQuery = `*[_type == "hero"][0]{
   marqueeKeywords
 }`
 
+export const homeStatisticsQuery = `*[_type == "homeStatistics"][0]{
+  studentBranches,
+  members,
+  programsConducted,
+  teamMembers
+}`
+
 export const storyChaptersQuery = `*[_type == "storyChapter"] | order(step asc){
   _id,
   step,
@@ -54,11 +61,23 @@ export const eventsQuery = `*[_type == "event"] | order(order asc){
   _id,
   order,
   title,
+  description,
+  logo,
   category,
   date,
   metaTags,
   coverImage,
   link
+}`
+
+export const ongoingEventsQuery = `*[_type == "ongoingEvent"] | order(order asc){
+  _id,
+  order,
+  title,
+  subtitle,
+  poster,
+  buttonText,
+  registrationLink
 }`
 
 export const teamMembersQuery = `*[_type == "teamMember"] | order(order asc){
@@ -83,6 +102,8 @@ export const galleryItemsQuery = `*[_type == "galleryItem"] | order(order asc){
 export const allContentQuery = `{
   "settings": ${siteSettingsQuery},
   "hero": ${heroQuery},
+  "homeStatistics": ${homeStatisticsQuery},
+  "ongoingEvents": ${ongoingEventsQuery},
   "storyChapters": ${storyChaptersQuery},
   "pillars": ${pillarsQuery},
   "stats": ${statsQuery},

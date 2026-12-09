@@ -46,6 +46,8 @@ npm run seed      # create the singleton siteSettings and hero documents
 | --- | --- |
 | `siteSettings` | Site title, chapter name, meta description, logos, membership URL, social links |
 | `hero` | Badge, headline, subtitle, CTAs, marquee keywords |
+| `homeStatistics` | Home page statistics (student branches, members, programs conducted, team members) |
+| `ongoingEvent` | Home page ongoing events |
 | `storyChapter` | Ordered legacy milestones with image and alt text |
 | `pillar` | "What We Do" cards |
 | `stat` | Animated counters |
