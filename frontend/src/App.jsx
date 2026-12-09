@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useSiteContent } from './hooks/useSiteContent'
 import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
@@ -25,14 +25,35 @@ export default function App() {
   const [eventReturnPage, setEventReturnPage] = useState('home')
   const moreAboutBtnRef = useRef(null)
 
+  useEffect(() => {
+    window.history.replaceState({ page: 'home' }, '')
+
+    const onPopState = (e) => {
+      const nextPage = e.state?.page || 'home'
+      setActivePage(nextPage)
+      if (e.state?.eventId !== undefined) {
+        setSelectedEventId(e.state.eventId)
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
   const handleNavigate = (page) => {
+    if (page !== activePage) {
+      window.history.pushState({ page }, '')
+    }
     setActivePage(page)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleViewEventDetails = (eventObj, fromPage = activePage) => {
+    const evId = eventObj?._id || eventObj?.title || null
     setEventReturnPage(fromPage === 'event-detail' ? eventReturnPage : fromPage)
-    setSelectedEventId(eventObj?._id || eventObj?.title || null)
+    setSelectedEventId(evId)
+    window.history.pushState({ page: 'event-detail', eventId: evId }, '')
     setActivePage('event-detail')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
