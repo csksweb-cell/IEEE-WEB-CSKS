@@ -49,7 +49,7 @@ npm run seed      # create the singleton siteSettings and hero documents
 | `storyChapter` | Ordered legacy milestones with image and alt text |
 | `pillar` | "What We Do" cards |
 | `stat` | Animated counters |
-| `event` | Upcoming events |
+| `event` | Events |
 | `teamMember` | Professional Execom, student leadership and GSAC members |
 | `galleryItem` | Filterable gallery photos |
 

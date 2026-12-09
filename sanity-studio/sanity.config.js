@@ -35,7 +35,7 @@ export default defineConfig({
             S.divider(),
             S.documentTypeListItem('storyChapter').title('About Us Carousel Images'),
             S.documentTypeListItem('pillar').title('Home Page What We Do'),
-            S.documentTypeListItem('event').title('Upcoming Events'),
+            S.documentTypeListItem('event').title('Events'),
             S.documentTypeListItem('teamMember').title('Leadership & Office Bearers'),
             S.documentTypeListItem('galleryItem').title('Gallery Photos'),
           ])

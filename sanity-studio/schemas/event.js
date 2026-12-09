@@ -1,6 +1,6 @@
 export default {
   name: 'event',
-  title: 'Event',
+  title: 'Events',
   type: 'document',
   orderings: [
     {
@@ -17,16 +17,26 @@ export default {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      rows: 4,
+    },
+    {
+      name: 'logo',
+      title: 'Event Logo',
+      type: 'image',
+      options: { hotspot: true },
+    },
+    {
       name: 'category',
       title: 'Category (Workshop, Hackathon, Lecture, Community)',
       type: 'string',
-      validation: (Rule) => Rule.required(),
     },
     {
       name: 'date',
       title: 'Date String (e.g. "Aug 09 · Kochi", "Aug 23–24 · Trivandrum")',
       type: 'string',
-      validation: (Rule) => Rule.required(),
     },
     {
       name: 'metaTags',
@@ -44,6 +54,12 @@ export default {
       name: 'link',
       title: 'Registration / Details Link',
       type: 'url',
+    },
+    {
+      name: 'isOngoing',
+      title: 'Ongoing Event (show on Home Page)',
+      type: 'boolean',
+      initialValue: false,
     },
     {
       name: 'order',
