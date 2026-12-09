@@ -121,7 +121,7 @@ button {
 }
 
 .section {
-  padding-block: clamp(2.75rem, 20vw, 4.5rem);
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
   position: relative;
   z-index: 1;
 }
@@ -500,15 +500,11 @@ html[data-theme='dark'] .status-pill {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: calc(var(--nav-h) + 5rem);
-  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  padding-top: calc(var(--nav-h) + clamp(2.75rem, 5vw, 4.5rem));
+  padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
   mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
-}
-
-.hero .wrap {
-  padding-left: clamp(2.5rem, 6vw, 5.5rem);
 }
 
 .hero-track-wrap {
@@ -656,6 +652,10 @@ html[data-theme='dark'] .hero h1 .accent {
   max-width: 600px;
   line-height: 1.55;
   margin-bottom: 2.2rem;
+}
+
+.hero-sub:last-child {
+  margin-bottom: 0;
 }
 
 .hero-actions {
@@ -1224,16 +1224,11 @@ html[data-theme='dark'] .team-count {
 
 .footer {
   border-top: 1px solid var(--line);
-  padding-block: 5rem 3rem;
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
   background: var(--paper-2);
 }
 
 @media (max-width: 640px) {
-  .footer {
-    margin-left: -24px;
-    width: calc(100% + 24px);
-  }
-
   .foot-bottom {
     justify-content: center;
     text-align: center;
@@ -1307,8 +1302,6 @@ html[data-theme='dark'] .foot-col a:hover {
 }
 
 .foot-bottom {
-  border-top: 1px solid var(--line);
-  padding-top: 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1320,7 +1313,6 @@ html[data-theme='dark'] .foot-col a:hover {
 }
 
 html[data-theme='dark'] .foot-bottom {
-  border-top-color: rgba(26, 22, 17, 0.2);
   color: #1a1611;
 }
 
@@ -1999,7 +1991,7 @@ html[data-theme='dark'] .foot-bottom {
 
 /* Ongoing Events Section */
 .ongoing-section {
-  padding-block: 1.5rem;
+  padding-block: clamp(1.25rem, 3vw, 2rem);
 }
 
 .ongoing-card {

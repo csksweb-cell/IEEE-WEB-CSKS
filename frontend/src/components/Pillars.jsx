@@ -16,13 +16,19 @@ export default function Pillars({ pillars }) {
   return (
     <section className="section" id="work">
       <div className="wrap">
-          <h2 className="h-sec" style={{ marginTop: '0.8rem' }}>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <h2 className="h-sec">
             Built for every <em>stage</em><br />of the journey.
           </h2>
           <p className="lead" style={{ marginTop: '1rem' }}>
             Whether you are writing your first line of code at eighteen or leading an engineering org at forty, there is a room here with your name on it.
           </p>
-        </div>
+        </motion.div>
 
         <div className="pillars-grid">
           {pillars.map((pillar, idx) => {
@@ -60,6 +66,7 @@ export default function Pillars({ pillars }) {
             )
           })}
         </div>
+      </div>
     </section>
   )
 }
