@@ -11,6 +11,7 @@ import CommunityCta from './components/CommunityCta'
 import Footer from './components/Footer'
 import AboutPage from './components/AboutPage'
 import EventsPage from './components/EventsPage'
+import EventDetailPage from './components/EventDetailPage'
 import GallerySection from './components/GallerySection'
 import TeamPage from './components/TeamPage'
 
@@ -19,10 +20,19 @@ export default function App() {
   const [preloaderDone, setPreloaderDone] = useState(false)
   const [moreAboutOpen, setMoreAboutOpen] = useState(false)
   const [activePage, setActivePage] = useState('home')
+  const [selectedEventId, setSelectedEventId] = useState(null)
+  const [eventReturnPage, setEventReturnPage] = useState('home')
   const moreAboutBtnRef = useRef(null)
 
   const handleNavigate = (page) => {
     setActivePage(page)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleViewEventDetails = (eventObj, fromPage = activePage) => {
+    setEventReturnPage(fromPage === 'event-detail' ? eventReturnPage : fromPage)
+    setSelectedEventId(eventObj?._id || eventObj?.title || null)
+    setActivePage('event-detail')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -36,6 +46,8 @@ export default function App() {
   const stats = data?.stats ?? null
   const events = data?.events ?? null
   const teamMembers = data?.teamMembers ?? null
+  const selectedEvent =
+    (events || []).find((ev) => (ev._id || ev.title) === selectedEventId) || null
   const ongoingList =
     Array.isArray(ongoingEvents) && ongoingEvents.length > 0
       ? ongoingEvents
@@ -79,7 +91,17 @@ export default function App() {
           {activePage === 'about' ? (
             <AboutPage storyChapters={storyChapters} settings={settings} />
           ) : activePage === 'events' ? (
-            <EventsPage events={events} settings={settings} />
+            <EventsPage
+              events={events}
+              settings={settings}
+              onViewDetails={(ev) => handleViewEventDetails(ev, 'events')}
+            />
+          ) : activePage === 'event-detail' ? (
+            <EventDetailPage
+              event={selectedEvent}
+              onBack={() => handleNavigate(eventReturnPage)}
+              backLabel={eventReturnPage === 'home' ? 'Back to Home' : 'Back to Events'}
+            />
           ) : activePage === 'gallery' ? (
             <GallerySection items={galleryItems} />
           ) : activePage === 'team' ? (
@@ -130,6 +152,12 @@ export default function App() {
                   </div>
                 </div>
               </section>
+              <EventsPage
+                events={events}
+                settings={settings}
+                onViewDetails={(ev) => handleViewEventDetails(ev, 'home')}
+                isHome
+              />
               <Pillars pillars={pillars} />
               <CommunityCta settings={settings} />
             </>

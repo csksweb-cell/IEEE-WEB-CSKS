@@ -37,6 +37,20 @@ function normalizeDoc(section, doc) {
     }
   })
 
+  if (section === 'events' && Array.isArray(normalized.posters)) {
+    normalized.posters = normalized.posters
+      .map((poster, idx) => {
+        const src = imageUrl(poster)
+        if (!src) return null
+        return {
+          key: poster?._key || `poster-${idx}`,
+          src,
+          caption: poster?.caption || '',
+        }
+      })
+      .filter(Boolean)
+  }
+
   return normalized
 }
 

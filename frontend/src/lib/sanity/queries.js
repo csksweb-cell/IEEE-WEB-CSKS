@@ -67,6 +67,13 @@ export const eventsQuery = `*[_type == "event"] | order(order asc){
   date,
   metaTags,
   coverImage,
+  posters[]{
+    _key,
+    caption,
+    asset,
+    crop,
+    hotspot
+  },
   link
 }`
 

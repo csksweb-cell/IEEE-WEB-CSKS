@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { X, ArrowUpRight } from 'lucide-react'
 
-export default function EventsPage({ events, settings }) {
+export default function EventsPage({ events, settings, onViewDetails, isHome = false }) {
   const [selectedEvent, setSelectedEvent] = useState(null)
   const fallbackLogo = settings?.logoRound
   const eventsList = Array.isArray(events) ? events : []
@@ -30,12 +30,16 @@ export default function EventsPage({ events, settings }) {
   const getEventPopupImage = (ev) => ev?.coverImage || ev?.logo || fallbackLogo
 
   return (
-    <section className="section events-page">
+    <section
+      className={isHome ? 'section events-home-section' : 'section events-page'}
+      id="events"
+    >
       <div className="wrap">
         <motion.div
           className="events-page-head"
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="eyebrow">Programmes &amp; Initiatives</span>
@@ -85,13 +89,24 @@ export default function EventsPage({ events, settings }) {
                     <h3 className="events-page-title">{ev.title}</h3>
                   </div>
 
-                  <button
-                    type="button"
-                    className="btn btn-ghost events-know-btn"
-                    onClick={() => setSelectedEvent(ev)}
-                  >
-                    Know more <ArrowUpRight size={15} />
-                  </button>
+                  <div className="events-card-actions">
+                    {onViewDetails && (
+                      <button
+                        type="button"
+                        className="btn btn-primary events-know-btn"
+                        onClick={() => onViewDetails(ev)}
+                      >
+                        View details <ArrowUpRight size={15} />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-ghost events-know-btn"
+                      onClick={() => setSelectedEvent(ev)}
+                    >
+                      Know more
+                    </button>
+                  </div>
                 </motion.article>
               )
             })}
@@ -154,16 +169,31 @@ export default function EventsPage({ events, settings }) {
                       ? selectedEvent.metaTags.join(' · ')
                       : 'Details coming soon.')}
                 </p>
-                {selectedEvent.link && (
-                  <a
-                    href={selectedEvent.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-primary"
-                  >
-                    Register / Details <ArrowUpRight size={16} />
-                  </a>
-                )}
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  {onViewDetails && (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => {
+                        const target = selectedEvent
+                        setSelectedEvent(null)
+                        onViewDetails(target)
+                      }}
+                    >
+                      View all posters <ArrowUpRight size={16} />
+                    </button>
+                  )}
+                  {selectedEvent.link && (
+                    <a
+                      href={selectedEvent.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-ghost"
+                    >
+                      Register / Details <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </div>

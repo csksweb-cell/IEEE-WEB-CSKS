@@ -51,6 +51,28 @@ export default {
       options: { hotspot: true },
     },
     {
+      name: 'posters',
+      title: 'Event Posters',
+      description: 'Add any number of posters or images for this event.',
+      type: 'array',
+      of: [
+        {
+          type: 'image',
+          options: { hotspot: true },
+          fields: [
+            {
+              name: 'caption',
+              title: 'Caption (optional)',
+              type: 'string',
+            },
+          ],
+        },
+      ],
+      options: {
+        layout: 'grid',
+      },
+    },
+    {
       name: 'link',
       title: 'Registration / Details Link',
       type: 'url',
