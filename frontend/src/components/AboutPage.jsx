@@ -28,10 +28,6 @@ export default function AboutPage({ storyChapters, settings }) {
 
   return (
     <section className="section about-page">
-      <div className="about-bg-watermark" aria-hidden="true">
-        <img src="/about-bg-logo.png" alt="" />
-      </div>
-
       <div className="wrap about-page-inner">
         <h2 className="about-page-heading">
           IEEE Computer Society Kerala Chapter

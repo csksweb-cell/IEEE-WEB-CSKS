@@ -33,10 +33,9 @@ export default {
       type: 'string',
       options: {
         list: [
-          { title: 'Graduate Student Team', value: 'gsac' },
-          { title: 'Student Leadership Team', value: 'student' },
-          { title: 'Student Volunteer Team', value: 'volunteer' },
           { title: 'Professional Execom', value: 'execom' },
+          { title: 'Student Leadership Team', value: 'student' },
+          { title: 'Graduate Student Activities Committee', value: 'gsac' },
         ],
       },
       validation: (Rule) => Rule.required(),

@@ -1,9 +1,9 @@
 import React from 'react'
 
 const TEAM_GROUPS = [
-  { key: 'gsac', title: 'Graduate Student Team' },
+  { key: 'execom', title: 'Professional Execom' },
   { key: 'student', title: 'Student Leadership Team' },
-  { key: 'volunteer', title: 'Student Volunteer Team' },
+  { key: 'gsac', title: 'Graduate Student Activities Committee' },
 ]
 
 const stripHonorific = (name = '') => name.replace(/^(dr|prof|mr|ms|mrs)\.?\s+/i, '').trim()
@@ -15,9 +15,9 @@ const getInitials = (name = '') => {
 
 export default function TeamPage({ members }) {
   const grouped = {
-    gsac: [],
+    execom: [],
     student: [],
-    volunteer: [],
+    gsac: [],
   }
 
   ;(members || []).forEach((m) => {
@@ -26,7 +26,7 @@ export default function TeamPage({ members }) {
     } else if (m.category === 'student') {
       grouped.student.push(m)
     } else {
-      grouped.volunteer.push(m)
+      grouped.execom.push(m)
     }
   })
 
