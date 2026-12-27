@@ -1,0 +1,8 @@
+# Apache / LiteSpeed (cPanel) hosting: open page addresses such as /about directly.
+# Vercel uses vercel.json instead and ignores this file.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ /index.html [L]
+</IfModule>
