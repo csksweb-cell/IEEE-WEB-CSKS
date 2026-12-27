@@ -1,47 +1,20 @@
 import React from 'react'
+import { galleryPhoto } from '../lib/media'
+import { Stage } from './ui'
+import OngoingEvents from './OngoingEvents'
 
-export default function OngoingEventsPage({ ongoingEvents, settings }) {
-  const list = ongoingEvents ?? []
-
+export default function OngoingEventsPage({ ongoingEvents, settings, galleryItems }) {
   return (
-    <section className="section ongoing-page">
-      <div className="wrap">
-        <div className="ongoing-page-head">
-          <h2 className="h-sec">
-            Ongoing <em>Events</em>
-          </h2>
+    <>
+      <Stage
+        title="Ongoing Events"
+        images={['gal-04', 'gal-07', 'gal-02'].map((id) => galleryPhoto(galleryItems, id))}
+      />
+      <section className="sheet k dk">
+        <div className="in">
+          <OngoingEvents ongoingEvents={ongoingEvents} settings={settings} style={{ margin: 0 }} />
         </div>
-
-        <div className="ongoing-page-list">
-          {list.map((item) => {
-            const href = item.registrationLink || settings?.membershipUrl || '#community'
-            const isExternal = /^https?:\/\//i.test(href)
-
-            return (
-              <article key={item._id || item.title} className="ongoing-page-card">
-                <h3 className="ongoing-page-title">{item.title}</h3>
-                {item.subtitle && <p className="ongoing-page-date">{item.subtitle}</p>}
-                {item.poster && (
-                  <img
-                    src={item.poster}
-                    alt={`${item.title} poster`}
-                    className="ongoing-page-poster"
-                    loading="lazy"
-                  />
-                )}
-                <a
-                  href={href}
-                  target={isExternal ? '_blank' : undefined}
-                  rel={isExternal ? 'noreferrer' : undefined}
-                  className="btn btn-primary ongoing-btn"
-                >
-                  {item.buttonText || 'Register'}
-                </a>
-              </article>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

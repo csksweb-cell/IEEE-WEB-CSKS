@@ -13,11 +13,32 @@ React + Vite frontend for the IEEE Computer Society Kerala Chapter website. Cont
   - `fetchSiteContent.js` — fetches and normalises the whole page.
 - `src/hooks/useSiteContent.js` is the single entry point used by the app. It returns `{ data, status, source }`, where `status` is `loading`, `ready` or `error`.
 - Components receive normalised data as props. They do not import the Sanity client and do not generate image URLs themselves.
-- If Sanity is unconfigured, unreachable or times out, `status` becomes `error` and the data-driven sections render empty. The page does not substitute placeholder content.
+- If Sanity is unconfigured, unreachable or times out, `status` becomes `error` and visitors see a "could not load" page with a retry button. The page does not substitute placeholder content.
 
 ### Content sections
 
-`settings`, `hero`, `storyChapters`, `pillars`, `stats`, `events`, `teamMembers`, `galleryItems`.
+`settings`, `hero`, `homeStatistics`, `ongoingEvents`, `storyChapters`, `pillars`, `stats`, `events`, `teamMembers`, `galleryItems`.
+
+| Section | Shown in |
+| --- | --- |
+| `settings` | `Navbar`, `Footer`, `CommunityCta`, `AboutPage`, `ConnectPage`, page title and description |
+| `hero` | `Hero`, `MarqueeStrip` |
+| `homeStatistics` | `Stats` (inside `Hero`) |
+| `ongoingEvents` | `Hero`, `OngoingEvents` (home and `/ongoing`) |
+| `storyChapters` | `AboutPage` photo carousel |
+| `pillars` | `Pillars` |
+| `events` | `EventsPage`, `EventDetailPage` |
+| `teamMembers` | `TeamPoster`, `TeamPage`, "Our Legacy" photos in `AboutPage` |
+| `galleryItems` | `GalleryRail`, `GallerySection`, and the photos in page headers and home sections |
+| `stats` | fetched, not displayed |
+
+List items use the document `_id` as their React key, and posters use their array `_key`. Fixed page photos are picked by gallery `_id` (for example `gal-07` in the hero); if that document is deleted, another gallery photo is used.
+
+Text with no Sanity field (support, awards, teams, legacy, contact details, related links) lives in `src/lib/site.js`.
+
+### Pages
+
+`/`, `/about`, `/events`, `/events/<event _id>`, `/ongoing`, `/gallery`, `/team`, `/connect`. The rewrites in `vercel.json` make these work when opened directly.
 
 All image fields are converted to plain URL strings in `fetchSiteContent.js` before they reach a component.
 
@@ -54,17 +75,23 @@ npm run preview   # serve the production build locally
 
 ```text
 src/
-  components/        presentational sections (props only)
+  components/          pages and sections (props only); ui.jsx holds the shared pieces
   hooks/
     useSiteContent.js  fetch state for the whole page
-    useTheme.js        light/dark theme
-  lib/sanity/        Sanity client, queries, images, normalisation
-  App.jsx            wires the hook to the sections
-  index.css          global styles and theme
+  lib/
+    sanity/            Sanity client, queries, images, normalisation
+    site.js            fixed text and links
+    router.jsx         page addresses and links
+    scroll.js          smooth scrolling and scroll-driven motion
+    media.js           image sizes, logo, gallery photo lookup
+    people.js          team grouping
+    poster.js          team poster layout; finds each head in the photo
+  App.jsx              wires the hook to the pages
+  index.css            global styles
 ```
 
 ## Notes
 
-- The theme toggle stores only the visitor's colour preference in localStorage.
+- The team poster reads photo pixels to find each face. This needs the same CORS origin as the content query, and works best with cut-out PNG portraits.
 - `data-content-status` and `data-content-source` are set on `.site-wrapper` for debugging.
 - Studio setup, content authoring and seeding are documented in `../sanity-studio/README.md`.
